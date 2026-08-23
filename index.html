@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alex Rivera — Designer &amp; Writer</title>
+<meta name="description" content="Personal site of Alex Rivera — selected work and writing.">
+
+<!-- ✏️ EDIT: fonts pulled from Google Fonts. Swap these if you want a different look. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;0,700;1,400;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    /* ===== COLOR TOKENS — edit these to reskin the site ===== */
+    --bg:        #FFFFFF;   /* main background */
+    --bg-soft:   #F7F6F3;   /* subtle panel background */
+    --ink:       #1B1B1B;   /* headings / strong text */
+    --text:      #45443F;   /* body copy */
+    --text-mute: #83807A;   /* secondary / meta text */
+    --accent:    #6E2A2A;   /* single accent colour — used sparingly */
+    --line:      #E1DFDA;   /* hairline rules & borders */
+
+    --serif: 'Source Serif 4', Georgia, serif;
+    --sans:  'Inter', -apple-system, sans-serif;
+
+    --max: 760px;
+    --max-wide: 980px;
+  }
+
+  *{ box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family:var(--sans);
+    line-height:1.65;
+    font-size:16px;
+  }
+  img{ max-width:100%; display:block; }
+  a{ color:inherit; }
+  section{ padding: clamp(3rem, 7vw, 6rem) 1.5rem; }
+  .wrap{ max-width:var(--max); margin:0 auto; }
+  .wrap-wide{ max-width:var(--max-wide); margin:0 auto; }
+  h1,h2,h3{ font-family:var(--serif); font-weight:600; line-height:1.15; color:var(--ink); margin:0 0 .5em; }
+  :focus-visible{ outline:2px solid var(--accent); outline-offset:3px; }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important; scroll-behavior:auto !important; }
+  }
+
+  .eyebrow{
+    font-family:var(--serif); font-style:italic; font-size:.95rem; color:var(--accent);
+    display:block; margin-bottom:.6rem;
+  }
+
+  /* ===== Signature element: double hairline rule, used between sections ===== */
+  .rule{ max-width:var(--max); margin:0 auto; height:5px; position:relative; }
+  .rule::before, .rule::after{
+    content:''; position:absolute; left:0; right:0; height:1px; background:var(--line);
+  }
+  .rule::before{ top:0; }
+  .rule::after{ top:4px; }
+
+  /* ===== Nav ===== */
+  header{
+    border-bottom:1px solid var(--line);
+    background:var(--bg);
+  }
+  nav.wrap-wide{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:1.3rem 1.5rem;
+  }
+  .logo{
+    font-family:var(--serif); font-size:1.15rem; text-decoration:none; color:var(--ink); letter-spacing:.02em;
+  }
+  .navlinks{ display:flex; gap:2.2rem; list-style:none; margin:0; padding:0; font-size:.9rem; }
+  .navlinks a{ text-decoration:none; color:var(--text); border-bottom:1px solid transparent; padding-bottom:2px; transition:border-color .2s ease, color .2s ease; }
+  .navlinks a:hover, .navlinks a:focus-visible{ color:var(--accent); border-color:var(--accent); }
+  .navtoggle{ display:none; background:none; border:1px solid var(--line); color:var(--ink); border-radius:4px; padding:.4rem .6rem; font-size:1rem; cursor:pointer; }
+
+  @media (max-width: 700px){
+    .navtoggle{ display:block; }
+    .navlinks{
+      position:fixed; inset:60px 0 auto 0; flex-direction:column; gap:0;
+      background:var(--bg); border-bottom:1px solid var(--line);
+      max-height:0; overflow:hidden; transition:max-height .3s ease;
+    }
+    .navlinks.open{ max-height:300px; }
+    .navlinks li{ padding:1rem 1.5rem; border-top:1px solid var(--line); }
+  }
+
+  /* ===== Hero ===== */
+  .hero{ padding-top: clamp(4rem, 9vw, 7rem); text-align:center; }
+  .status{
+    display:inline-flex; align-items:center; gap:.5em;
+    font-size:.85rem; color:var(--text-mute); margin-bottom:1.6rem;
+  }
+  .status .dot{ width:7px; height:7px; border-radius:50%; background:var(--accent); display:inline-block; }
+  .hero h1{ font-size: clamp(2.4rem, 7vw, 4rem); margin-bottom:.4em; }
+  .hero p.lede{
+    font-size: clamp(1.05rem, 2vw, 1.2rem); color:var(--text);
+    max-width:44ch; margin:0 auto 2.2rem;
+  }
+  .cta-row{ display:flex; gap:1rem; justify-content:center; flex-wrap:wrap; }
+  .btn{
+    font-family:var(--sans); font-weight:500; font-size:.92rem;
+    padding:.75em 1.6em; text-decoration:none; display:inline-block;
+    border:1px solid var(--ink); border-radius:3px; transition:background .2s ease, color .2s ease;
+  }
+  .btn.primary{ background:var(--ink); color:var(--bg); }
+  .btn.primary:hover{ background:var(--accent); border-color:var(--accent); }
+  .btn.ghost{ color:var(--ink); }
+  .btn.ghost:hover{ background:var(--bg-soft); }
+
+  /* ===== About ===== */
+  .about{ background:var(--bg-soft); }
+  .about .wrap{ display:grid; grid-template-columns:1fr; gap:2rem; }
+  .about p{ font-size:1.05rem; }
+  .quote{
+    font-family:var(--serif); font-style:italic; font-size:1.3rem; color:var(--ink);
+    border-left:2px solid var(--accent); padding-left:1.2rem; margin:1.6rem 0;
+  }
+  .taglist{ display:flex; flex-wrap:wrap; gap:.6rem; margin-top:1.4rem; }
+  .tag{
+    font-size:.82rem; color:var(--text); border:1px solid var(--line); border-radius:3px;
+    padding:.35em .8em; background:var(--bg);
+  }
+
+  /* ===== Work ===== */
+  .work-grid{ display:grid; grid-template-columns:repeat(auto-fit, minmax(280px,1fr)); gap:0; margin-top:2.5rem; border-top:1px solid var(--line); }
+  .card{
+    padding:2rem 0; border-bottom:1px solid var(--line);
+  }
+  .work-grid .card:nth-child(odd){ padding-right:2rem; border-right:1px solid var(--line); }
+  .work-grid .card:nth-child(even){ padding-left:2rem; }
+  @media (max-width:700px){
+    .work-grid{ grid-template-columns:1fr; }
+    .work-grid .card{ border-right:none !important; padding-left:0 !important; padding-right:0 !important; }
+  }
+  .card .kicker{ font-family:var(--serif); font-style:italic; font-size:.9rem; color:var(--accent); }
+  .card h3{ font-size:1.3rem; margin-top:.3rem; }
+  .card p{ color:var(--text); font-size:.95rem; }
+  .card a.linkout{
+    display:inline-block; margin-top:.8rem; font-size:.88rem;
+    text-decoration:none; color:var(--ink); border-bottom:1px solid var(--ink);
+  }
+  .card a.linkout:hover{ color:var(--accent); border-color:var(--accent); }
+
+  /* ===== Writing ===== */
+  .postlist{ margin-top:2.5rem; display:flex; flex-direction:column; border-top:1px solid var(--line); }
+  .post{
+    display:grid; grid-template-columns:110px 1fr auto; gap:1.5rem; align-items:baseline;
+    padding:1.6rem 0; border-bottom:1px solid var(--line); text-decoration:none; color:inherit;
+  }
+  .post .date{ font-family:var(--serif); font-style:italic; font-size:.9rem; color:var(--text-mute); }
+  .post h3{ margin:0; font-size:1.15rem; font-family:var(--sans); font-weight:600; color:var(--ink); }
+  .post .excerpt{ color:var(--text-mute); font-size:.9rem; margin-top:.3rem; }
+  .post .arrow{ font-size:1.1rem; color:var(--text-mute); transition:transform .2s ease, color .2s ease; }
+  .post:hover .arrow{ transform:translateX(4px); color:var(--accent); }
+  .post:hover h3{ color:var(--accent); }
+  @media (max-width:640px){
+    .post{ grid-template-columns:1fr; gap:.4rem; }
+    .post .arrow{ display:none; }
+  }
+
+  /* ===== Contact / footer ===== */
+  footer{ background:var(--bg-soft); text-align:center; }
+  footer h2{ font-size:clamp(2rem,5vw,2.8rem); }
+  footer p{ max-width:44ch; margin:0 auto 1.8rem; color:var(--text); }
+  .social-row{ display:flex; gap:1.6rem; justify-content:center; flex-wrap:wrap; margin-top:1rem; font-size:.92rem; }
+  .social-row a{ text-decoration:none; color:var(--ink); border-bottom:1px solid var(--line); padding-bottom:2px; }
+  .social-row a:hover{ color:var(--accent); border-color:var(--accent); }
+  .fineprint{ font-size:.8rem; color:var(--text-mute); text-align:center; padding:2rem 1rem; }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="wrap-wide">
+    <a class="logo" href="#top">Alex Rivera</a>
+    <!-- ✏️ EDIT: change the name in .logo above and the nav links + section ids below -->
+    <button class="navtoggle" aria-label="Toggle navigation" aria-expanded="false" id="navBtn">☰</button>
+    <ul class="navlinks" id="navLinks">
+      <li><a href="#about">About</a></li>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#writing">Writing</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="top">
+
+  <!-- ===== HERO ===== -->
+  <section class="hero">
+    <div class="wrap">
+      <span class="status"><span class="dot"></span> Open to work</span>
+      <!-- ✏️ EDIT: your name, role, tagline -->
+      <h1>Alex Rivera</h1>
+      <p class="lede">I design digital products and write about the messy parts of making things. Currently building at a startup you've probably heard of.</p>
+      <div class="cta-row">
+        <a class="btn primary" href="#work">See my work</a>
+        <a class="btn ghost" href="#writing">Read my writing</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="rule"></div>
+
+  <!-- ===== ABOUT ===== -->
+  <section class="about" id="about">
+    <div class="wrap">
+      <span class="eyebrow">About</span>
+      <!-- ✏️ EDIT: your bio -->
+      <p>I'm a product designer and front-end developer based in Bengaluru. Over the last few years I've worked on everything from fintech dashboards to weekend hobby projects — I like the ones where design and code fight for the same 3px.</p>
+      <p class="quote">"The best interfaces disappear. You only notice them when they're wrong."</p>
+      <p>When I'm not shipping things, I'm usually reading sci-fi, tinkering with a synthesizer, or writing up whatever broke my brain that week on the blog below.</p>
+      <div class="taglist">
+        <!-- ✏️ EDIT: skills/tools -->
+        <span class="tag">Figma</span>
+        <span class="tag">React</span>
+        <span class="tag">Design systems</span>
+        <span class="tag">Illustration</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== WORK ===== -->
+  <section id="work">
+    <div class="wrap-wide">
+      <span class="eyebrow">Selected work</span>
+      <h2 style="font-size:clamp(1.7rem,4vw,2.3rem)">Things I've made</h2>
+
+      <div class="work-grid">
+        <!-- ✏️ EDIT: duplicate this .card block for each project -->
+        <article class="card">
+          <span class="kicker">Product design</span>
+          <h3>Nimbus — team dashboard</h3>
+          <p>A redesign of a cluttered analytics dashboard into something teams actually enjoy opening every morning.</p>
+          <a class="linkout" href="#">View case study →</a>
+        </article>
+
+        <article class="card">
+          <span class="kicker">Front-end</span>
+          <h3>Loop — habit tracker app</h3>
+          <p>A tiny React Native app I built to track daily habits, with a slightly-too-cheerful confetti animation.</p>
+          <a class="linkout" href="#">View on GitHub →</a>
+        </article>
+
+        <article class="card">
+          <span class="kicker">Illustration</span>
+          <h3>Field Notes — poster series</h3>
+          <p>A set of risograph-style posters exploring how cities sound at 4am. Sold out at a local print fair.</p>
+          <a class="linkout" href="#">See the series →</a>
+        </article>
+
+        <article class="card">
+          <span class="kicker">Case study</span>
+          <h3>Ledger — onboarding redesign</h3>
+          <p>Cut signup drop-off by half by rethinking what a fintech onboarding flow actually needs to ask, and when.</p>
+          <a class="linkout" href="#">Read the write-up →</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <div class="rule"></div>
+
+  <!-- ===== WRITING / BLOG ===== -->
+  <section id="writing">
+    <div class="wrap">
+      <span class="eyebrow">Writing</span>
+      <h2 style="font-size:clamp(1.7rem,4vw,2.3rem)">Latest posts</h2>
+
+      <div class="postlist">
+        <!-- ✏️ EDIT: duplicate this .post block for each blog entry. Point href at the real post/page. -->
+        <a class="post" href="#">
+          <span class="date">Aug 2026</span>
+          <span>
+            <h3>Why your onboarding flow is lying to your users</h3>
+            <span class="excerpt">Most onboarding isn't designed to help people — it's designed to look finished. Here's the difference.</span>
+          </span>
+          <span class="arrow">→</span>
+        </a>
+        <a class="post" href="#">
+          <span class="date">Jun 2026</span>
+          <span>
+            <h3>A weekend with a modular synth (and no plan)</h3>
+            <span class="excerpt">What patching cables taught me about designing systems with too many knobs.</span>
+          </span>
+          <span class="arrow">→</span>
+        </a>
+        <a class="post" href="#">
+          <span class="date">Mar 2026</span>
+          <span>
+            <h3>Design systems are a relationship, not a deliverable</h3>
+            <span class="excerpt">Notes from three years of maintaining one at a growing startup.</span>
+          </span>
+          <span class="arrow">→</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CONTACT ===== -->
+  <section id="contact">
+    <footer>
+      <div class="wrap" style="padding:4rem 1.5rem;">
+        <span class="eyebrow">Get in touch</span>
+        <h2>Let's talk.</h2>
+        <!-- ✏️ EDIT: your pitch + real contact links -->
+        <p>Open to freelance work, full-time roles, or just talking shop over coffee (virtual or otherwise).</p>
+        <div class="social-row">
+          <a href="mailto:hello@alexrivera.dev">Email</a>
+          <a href="#">LinkedIn</a>
+          <a href="#">GitHub</a>
+          <a href="#">Instagram</a>
+        </div>
+      </div>
+    </footer>
+  </section>
+
+</main>
+
+<p class="fineprint">© 2026 Alex Rivera. Built with HTML &amp; CSS.</p>
+
+<script>
+  // Mobile nav toggle
+  const btn = document.getElementById('navBtn');
+  const links = document.getElementById('navLinks');
+  btn.addEventListener('click', () => {
+    const open = links.classList.toggle('open');
+    btn.setAttribute('aria-expanded', open);
+  });
+  links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    links.classList.remove('open');
+    btn.setAttribute('aria-expanded', 'false');
+  }));
+</script>
+
+</body>
+</html>
