@@ -1,3 +1,5 @@
+---
+---
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -8,6 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;0,700;1,400;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+{% feed_meta %}
 </head>
 <body>
 
@@ -33,10 +36,19 @@
 
   <section style="padding-top:0">
     <div class="wrap">
-      <div class="postlist" id="postlist">
-        <!-- filled in by blog.js from blog-posts.js -->
+      <div class="postlist">
+      {% for post in site.posts %}
+        <a class="post" href="{{ post.url }}">
+          <span class="date">{{ post.date | date: "%b %Y" }}</span>
+          <span>
+            <h3>{{ post.title }}</h3>
+            <p>{{ post.excerpt | strip_html }}</p>
+          </span>
+        </a>
+      {% endfor %}
       </div>
-      <p class="empty-note" id="emptyNote" style="display:none">No posts yet — check back soon.</p>
+      {% if site.posts.size == 0 %}<p class="empty-note">No posts yet. Check back soon.</p>{% endif %}
+      <p><a href="/feed.xml">Subscribe by RSS</a></p>
     </div>
   </section>
 
@@ -57,30 +69,6 @@
 
 <p class="fineprint">© 2026 Abhiveer Singh Mehta. Built with HTML &amp; CSS.</p>
 
-<script src="blog-posts.js"></script>
-<script>
-  const listEl = document.getElementById('postlist');
-  const emptyEl = document.getElementById('emptyNote');
-
-  if (!posts || posts.length === 0) {
-    emptyEl.style.display = 'block';
-  } else {
-    posts.forEach(post => {
-      const a = document.createElement('a');
-      a.className = 'post';
-      a.href = `post.html?slug=${encodeURIComponent(post.slug)}`;
-      a.innerHTML = `
-        <span class="date">${post.date}</span>
-        <span>
-          <h3>${post.title}</h3>
-          <span class="excerpt">${post.excerpt}</span>
-        </span>
-        <span class="arrow">→</span>
-      `;
-      listEl.appendChild(a);
-    });
-  }
-</script>
-<script src="nav.js"></script>
+<script src="/nav.js"></script>
 </body>
 </html>

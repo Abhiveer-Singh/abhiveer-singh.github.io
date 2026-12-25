@@ -158,3 +158,10 @@ footer p{ max-width:44ch; margin:0 auto 1.8rem; color:var(--text); }
 .social-row a{ text-decoration:none; color:var(--ink); border-bottom:1px solid var(--line); padding-bottom:2px; }
 .social-row a:hover{ color:var(--accent); border-color:var(--accent); }
 .fineprint{ font-size:.8rem; color:var(--text-mute); text-align:center; padding:2rem 1rem; }
+
+/* ===== Markdown posts ===== */
+.post-content{ overflow-wrap:break-word; }
+.post-content pre{ overflow-x:auto; background:var(--bg-soft); border:1px solid var(--line); padding:1rem; font-size:.875rem; }
+.post-content img{ height:auto; margin:1.5rem 0; }
+.post-content table{ display:block; overflow-x:auto; border-collapse:collapse; }
+.post-content th, .post-content td{ border:1px solid var(--line); padding:.4rem .7rem; }

@@ -1,0 +1,11 @@
+title: Abhiveer Singh Mehta
+description: Blog posts and articles by Abhiveer Singh Mehta.
+url: https://abhiveer-singh.github.io
+timezone: Asia/Kolkata
+plugins:
+  - jekyll-feed
+  - jekyll-sitemap
+defaults:
+  - scope: { path: "", type: posts }
+    values: { layout: post, kind: Blog, permalink: "/blog/:title/" }
+exclude: [README.md, post-template.md]
