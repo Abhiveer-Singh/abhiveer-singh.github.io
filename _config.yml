@@ -7,5 +7,5 @@ plugins:
   - jekyll-sitemap
 defaults:
   - scope: { path: "", type: posts }
-    values: { layout: post, kind: Blog, permalink: "/blog/:title/" }
+    values: { layout: post, kind: Article, permalink: "/blog/:title/" }
 exclude: [README.md, post-template.md]
